@@ -1,0 +1,7 @@
+{
+  "name": "trailquest",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
