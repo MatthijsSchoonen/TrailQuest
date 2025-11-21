@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export async function getRoute(startCoords, endCoords) {
+async function getRoute(startCoords, endCoords) {
   try {
     // startCoords and endCoords should be [longitude, latitude] format
     const coordinates = [startCoords, endCoords];
@@ -28,3 +28,7 @@ export async function getRoute(startCoords, endCoords) {
     throw error;
   }
 }
+
+export let routingService = {
+  getRoute
+};

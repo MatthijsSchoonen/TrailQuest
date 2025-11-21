@@ -19,7 +19,7 @@ import { IonPage, IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonMe
 import { onMounted, onUnmounted } from 'vue';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { getRoute } from '@/services/routingService';
+import { routingService } from '@/services/routingService';
 
 let map: maplibregl.Map | null = null;
 
@@ -39,7 +39,7 @@ onMounted(async () => {
 
   map.on('load', async () => {
     try {
-      const routeData = await getRoute([startLng, startLat], [endLng, endLat]);
+      const routeData = await routingService.getRoute([startLng, startLat], [endLng, endLat]);
       
       map!.addSource('route', {
         type: 'geojson',
