@@ -110,6 +110,12 @@ const appPages = [
     iosIcon: compass,
     mdIcon: compass,
   },
+   {
+    title: 'Login',
+    url: '/login',
+    iosIcon: compass,
+    mdIcon: compass,
+  },
 ];
 const labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
 
