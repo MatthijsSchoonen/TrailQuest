@@ -54,7 +54,7 @@ def login_user():
 
     try:
         if bcrypt.checkpw(password, stored_password):
-            return jsonify({"succes": True, "userId": user.id, "roleId": user.roleId}), 200
+            return jsonify({"succes": True, "userId": user.id, "Name": user.name, "roleId": user.roleId}), 200
     except Exception:
         pass
 

@@ -15,6 +15,7 @@
         </ion-card-header>
 
         <ion-card-content>
+          <p>{{ StoredUser.Name }}</p>
           <ion-input
             v-model="email"
             label="Email"
@@ -65,7 +66,10 @@ import {
 
 } from "@ionic/vue";
 import { ref } from "vue";
-import { UserHelper } from "@/Helpers/UserHelper";
+import { UserHelper } from "@/helpers/UserHelper.js";
+import { UserStore } from '@/stores/UserStore';
+
+const StoredUser = UserStore()
 
 let email = ref("");
 let password = ref("");
@@ -84,6 +88,11 @@ async function login() {
 
   let result = await UserHelper.loginUser(emailValue, passwordValue);
   console.log(result);
+  StoredUser.setUser({
+    Id: result.userId,
+    Name: result.Name,
+    RoleId: result.roleId
+  });
 
   if (result?.succes == true) {
     toastMessage.value = "Login successful!";
