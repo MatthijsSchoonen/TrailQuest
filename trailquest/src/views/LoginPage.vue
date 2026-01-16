@@ -66,7 +66,7 @@ import {
 
 } from "@ionic/vue";
 import { ref } from "vue";
-import { UserHelper } from "@/helpers/UserHelper.js";
+import { UserHelper } from "@/Helpers/UserHelper";
 import { UserStore } from '@/stores/UserStore';
 
 const StoredUser = UserStore()

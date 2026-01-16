@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-async function getRoute(startCoords, endCoords) {
+async function getRoute(startCoords : [number, number], endCoords: [number, number], profile = 'cycling-regular') {
   try {
     // startCoords and endCoords should be [longitude, latitude] format
     const coordinates = [startCoords, endCoords];
@@ -12,7 +12,7 @@ async function getRoute(startCoords, endCoords) {
     const config = {
       method: 'post',
       maxBodyLength: Infinity,
-      url: 'https://api.openrouteservice.org/v2/directions/cycling-regular/geojson',
+      url: `https://api.openrouteservice.org/v2/directions/${profile}/geojson`,
       headers: { 
         'Content-Type': 'application/json; charset=utf-8', 
         'Accept': 'application/json, application/geo+json, application/gpx+xml, img/png; charset=utf-8', 

@@ -4,8 +4,7 @@ export const UserHelper = {
     loginUser
 }
 
-
-async function loginUser(email, password) {
+async function loginUser(email: string, password: string): Promise<any> {
     let data = JSON.stringify({
         email: email,
         password: password,
@@ -24,7 +23,7 @@ async function loginUser(email, password) {
     try {
         const response = await axios.request(config);
         return response.data; 
-    } catch (error) {
+    } catch (error : any) {
         return { success: "false", message: error.message }; 
     }
 }
