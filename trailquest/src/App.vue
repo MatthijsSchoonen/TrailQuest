@@ -45,7 +45,8 @@ import {
   IonRouterOutlet,
   IonSplitPane,
 } from '@ionic/vue';
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
+import { UserStore } from '@/stores/UserStore';
 import {
   archiveOutline,
   archiveSharp,
@@ -110,6 +111,12 @@ const appPages = [
     iosIcon: compass,
     mdIcon: compass,
   },
+   {
+    title: 'Login',
+    url: '/login',
+    iosIcon: compass,
+    mdIcon: compass,
+  },
 ];
 const labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
 
@@ -117,6 +124,12 @@ const path = window.location.pathname.split('folder/')[1];
 if (path !== undefined) {
   selectedIndex.value = appPages.findIndex((page) => page.title.toLowerCase() === path.toLowerCase());
 }
+
+const userStore = UserStore()
+
+onMounted(async () => {
+  await userStore.init()
+})
 </script>
 
 <style scoped>
