@@ -3,19 +3,6 @@ import { RouteRecordRaw } from 'vue-router';
 
 const routes: Array<RouteRecordRaw> = [
   {
-    path: '',
-    redirect: '/folder/Inbox'
-  },
-  {
-    path: '/folder/:id',
-    name: 'folder',
-    component: () => import ('../views/FolderPage.vue'),
-    props: true, // Pass route params as component props
-    meta: {
-      requiresAuth: false // Example of route metadata
-    }
-  },
-  {
     path: '/map',
     name: 'map',
     component: () => import ('../views/MapPage.vue')
@@ -26,13 +13,13 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import ('../views/LoginPage.vue')
   },
   {
-    path: '/about',
-    name: 'about',
-    component: () => import ('../views/AboutPage.vue')
+    path: '/home',
+    name: 'home',
+    component: () => import ('../views/Home.vue')
   },
   {
     path: '/:pathMatch(.*)*',
-    redirect: '/folder/Inbox' // Catch all route - redirects to inbox
+    redirect: '/home' // Catch all route - redirects to home
   }
 ]
 

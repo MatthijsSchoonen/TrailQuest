@@ -5,27 +5,23 @@
         <ion-buttons slot="start">
           <ion-menu-button color="primary"></ion-menu-button>
         </ion-buttons>
-        <ion-title>{{ $route.params.id }}</ion-title>
+        <ion-title>Home</ion-title>
       </ion-toolbar>
     </ion-header>
 
     <ion-content :fullscreen="true">
-      <ion-header collapse="condense">
-        <ion-toolbar>
-          <ion-title size="large">{{ $route.params.id }}</ion-title>
-        </ion-toolbar>
-      </ion-header>
-
       <div id="container">
-        <strong class="capitalize">{{ $route.params.id }}</strong>
-        <p>Explore <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+        <ion-img src="icon.png" alt="TrailQuest Logo" class="logo" style="--border-radius: 10vh;"></ion-img>
+
+        <strong>TrailQuest</strong>
+        <p>Your hiking companion app</p>
       </div>
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import { IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
+import { IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar, IonImg } from '@ionic/vue';
 </script>
 
 <style scoped>
@@ -50,7 +46,16 @@ import { IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, Io
   margin: 0;
 }
 
-#container a {
-  text-decoration: none;
+.logo{
+  width: 30%;
+  height: auto;
+  margin: 0 auto;
+  margin-bottom: 30%;
 }
+
+ion-img::part(image) {
+  border-radius: 15px;
+}
+
+
 </style>
