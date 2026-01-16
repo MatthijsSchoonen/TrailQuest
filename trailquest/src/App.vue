@@ -60,6 +60,12 @@ const appPages = [
     iosIcon: compass,
     mdIcon: compass,
   },
+  {
+    title: 'Routes',
+    url: '/routes',
+    iosIcon: bookmarkOutline,
+    mdIcon: bookmarkSharp,
+  },
 ];
 
 
