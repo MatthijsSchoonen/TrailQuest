@@ -14,7 +14,7 @@
         <ion-img src="icon.png" alt="TrailQuest Logo" class="logo" style="--border-radius: 10vh;"></ion-img>
 
         <strong>TrailQuest</strong>
-        <p>Your hiking companion app</p>
+        <p>Your Exploration companion app</p>
       </div>
     </ion-content>
   </ion-page>

@@ -29,6 +29,55 @@ async function getRoute(startCoords : [number, number], endCoords: [number, numb
   }
 }
 
+async function searchAddress(query: string) {
+  const response = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json`);
+  return await response.json(); 
+}
+
+// NEW: Get coordinates from an address
+async function getCoordinatesFromAddress(address: string): Promise<[number, number] | null> {
+  try {
+    const results = await searchAddress(address);
+    if (results && results.length > 0) {
+      const { lon, lat } = results[0];
+      return [parseFloat(lon), parseFloat(lat)];
+    }
+    return null;
+  } catch (error) {
+    console.error('Error getting coordinates from address:', error);
+    throw error;
+  }
+}
+
+// NEW: Get intermediate points along a route
+async function getRoutePoints(startCoords: [number, number], endCoords: [number, number], numPoints: number = 5): Promise<any[]> {
+  try {
+    const routeData = await getRoute(startCoords, endCoords);
+    const coordinates = routeData.features[0].geometry.coordinates;
+    
+    // Sample points evenly along the route
+    const step = Math.floor(coordinates.length / numPoints);
+    const sampledPoints = [];
+    
+    for (let i = 0; i < numPoints && i * step < coordinates.length; i++) {
+      const coord = coordinates[i * step];
+      sampledPoints.push({
+        longitude: coord[0],
+        latitude: coord[1],
+        index: i
+      });
+    }
+    
+    return sampledPoints;
+  } catch (error) {
+    console.error('Error getting route points:', error);
+    throw error;
+  }
+}
+
 export let routingService = {
-  getRoute
+  getRoute,
+  searchAddress,
+  getCoordinatesFromAddress,
+  getRoutePoints
 };
