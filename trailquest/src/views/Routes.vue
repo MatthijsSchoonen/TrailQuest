@@ -7,7 +7,7 @@
         </ion-buttons>
         <ion-title>Routes</ion-title>
         <ion-buttons slot="end">
-          <ion-button color="primary" @click="createNewRoute">
+          <ion-button color="primary" id="open-action-sheet">
             <ion-icon slot="icon-only" :icon="add"></ion-icon>
           </ion-button>
         </ion-buttons>
@@ -46,6 +46,8 @@
           Create Route
         </ion-button>
       </div>
+
+      <ion-action-sheet trigger="open-action-sheet" header="Actions" :buttons="actionSheetButtons"></ion-action-sheet>
     </ion-content>
   </ion-page>
 </template>
@@ -69,7 +71,7 @@ import {
   IonItemOption,
   alertController
 } from '@ionic/vue';
-import { add, chevronForward, pencil, trash, mapOutline } from 'ionicons/icons';
+import { add, chevronForward, pencil, trash, mapOutline, enter } from 'ionicons/icons';
 import { RouteStore } from '@/stores/RouteStore';
 import { useRouter } from 'vue-router';
 import { computed, onMounted } from 'vue';
@@ -87,6 +89,19 @@ onMounted(async () => {
 const createNewRoute = async () => {
   router.push({ name: 'CreateRoute', params: { id: 'new' } });
 };
+
+const actionSheetButtons = [
+  {
+    text: 'Add Route',
+    icon: add,
+    handler: createNewRoute
+  },
+  {
+    text: 'Import Route',
+    icon: enter,
+
+  },
+];
 
 const editRoute = (id: number) => {
   router.push({ name: 'CreateRoute', params: { id: String(id) } });

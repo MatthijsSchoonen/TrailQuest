@@ -26,7 +26,7 @@
                 fill="outline"
                 v-model="formData.description"
                 placeholder="Enter route description"
-                :rows="5"
+                :rows="4"
             ></ion-textarea>
 
         </ion-card-content>
@@ -154,16 +154,18 @@
       </ion-card>
 
       <!-- Action Buttons -->
-      <ion-item lines="none">
+
         <ion-button 
+          class="SaveButton"
           expand="block" 
           @click="saveRoute"
+          
           :disabled="!formData.name || formData.points.length === 0 || isSaving"
         >
           <ion-icon slot="start" :icon="saveIcon"></ion-icon>
           {{ isSaving ? 'Saving...' : (isNewRoute ? 'Create' : 'Update') + ' Route' }}
         </ion-button>
-      </ion-item>
+
     </ion-content>
 
     <!-- Question Modal -->
@@ -180,60 +182,63 @@
         </ion-toolbar>
       </ion-header>
       <ion-content>
-        <ion-item>
-          <ion-label position="floating">Question Text *</ion-label>
+         <ion-card>
+          <ion-item lines="none" class="margin-left-2">
+            <ion-label>Wrong Answers</ion-label>
+          </ion-item>
+
           <ion-textarea 
+            label="Question*" label-placement="floating" fill="outline" class="ion-margin-top question-input"
             v-model="questionForm.text"
             placeholder="Enter your question"
           ></ion-textarea>
-        </ion-item>
 
-        <ion-item>
-          <ion-label position="floating">Correct Answer *</ion-label>
-          <ion-input 
+          <ion-input label="Correct Answer*" label-placement="floating" fill="outline" class="ion-margin-top question-input"
             v-model="questionForm.correctAnswer"
             placeholder="Enter the correct answer"
           ></ion-input>
-        </ion-item>
 
-        <ion-item lines="none">
-          <ion-label>Wrong Answers</ion-label>
-        </ion-item>
 
-        <div v-for="(answer, index) in questionForm.wrongAnswers" :key="index" class="wrong-answer-item">
-          <ion-item>
-            <ion-label position="floating">Wrong Answer {{ index + 1 }}</ion-label>
-            <ion-input 
+          <ion-item lines="none" class="margin-left-2">
+            <ion-label>Wrong Answers</ion-label>
+          </ion-item>
+
+          <div v-for="(answer, index) in questionForm.wrongAnswers" :key="index" class="wrong-answer-item">
+
+            <ion-input :label="`Wrong Answer ${index + 1}`" label-placement="floating" fill="outline" class="ion-margin-top wrong-input"
               v-model="questionForm.wrongAnswers[index]"
               placeholder="Enter wrong answer"
             ></ion-input>
-          </ion-item>
+
+            <ion-button 
+              fill="clear" 
+              color="danger"
+              @click="removeWrongAnswer(index)"
+               :disabled="questionForm.wrongAnswers.length <= 1"
+            >
+              <ion-icon slot="icon-only" :icon="closeIcon"></ion-icon>
+            </ion-button>
+          </div>
+
           <ion-button 
-            fill="clear" 
-            color="danger"
-            @click="removeWrongAnswer(index)"
+            expand="block" 
+            fill="outline"
+            @click="addWrongAnswer"
+            class="ion-margin"
+            :disabled="questionForm.wrongAnswers.length >= 3"
           >
-            <ion-icon slot="icon-only" :icon="closeIcon"></ion-icon>
+            <ion-icon slot="start" :icon="add"></ion-icon>
+            Add Wrong Answer
           </ion-button>
-        </div>
 
-        <ion-button 
-          expand="block" 
-          fill="outline"
-          @click="addWrongAnswer"
-          class="ion-margin"
-        >
-          <ion-icon slot="start" :icon="add"></ion-icon>
-          Add Wrong Answer
-        </ion-button>
-
-        <ion-button 
-          expand="block" 
-          @click="saveQuestion"
-          class="ion-margin"
-        >
-          Save Question
-        </ion-button>
+          <ion-button 
+            expand="block" 
+            @click="saveQuestion"
+            class="ion-margin"
+          >
+            Save Question
+          </ion-button>
+        </ion-card>
       </ion-content>
     </ion-modal>
   </ion-page>
@@ -536,6 +541,11 @@ const clearForm = () => {
 
 .points-list {
   margin-top: 20px;
+  max-height: 325px;
+  overflow-y: auto;
+  border: 1px solid var(--ion-color-light);
+  border-radius: 8px;
+  padding: 10px;
 }
 
 .point-card {
@@ -586,7 +596,6 @@ const clearForm = () => {
 .wrong-answer-item {
   display: flex;
   align-items: center;
-  gap: 10px;
 }
 
 .wrong-answer-item ion-item {
@@ -601,5 +610,21 @@ ion-input{
     margin-top: 10px;
 }
 
+.SaveButton{
+  margin: 10px;
+}
 
+.question-input{
+  width: 90%;
+  margin-left: 5%;
+}
+
+.wrong-input{
+  width: 80%;
+  margin-left: 5%;
+}
+
+.margin-left-2{
+  margin-left: 2%;
+}
 </style>

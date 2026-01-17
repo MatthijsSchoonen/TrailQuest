@@ -6,6 +6,11 @@
           <ion-back-button default-href="/routes"></ion-back-button>
         </ion-buttons>
         <ion-title>{{ route?.name }}</ion-title>
+         <ion-buttons slot="end">
+          <ion-button color="primary" id="open-action-sheet-detail">
+            <ion-icon slot="icon-only" :icon="settingsSharp"></ion-icon>
+          </ion-button>
+        </ion-buttons>
       </ion-toolbar>
     </ion-header>
 
@@ -24,8 +29,8 @@
         <ion-card-header>
           <ion-card-title>Points</ion-card-title>
         </ion-card-header>
-        <ion-card-content>
-          <ion-list>
+        <ion-card-content class="points-card-content">
+          <ion-list class="scrollable-list">
             <ion-item v-for="(point, index) in route.points" :key="point.id">
               <ion-label>
                 <h2>{{ index + 1 }}. {{ point.location }}</h2>
@@ -66,25 +71,7 @@
         </ion-card-content>
       </ion-card>
 
-      <div class="button-group">
-        <ion-button 
-          expand="block" 
-          color="primary"
-          @click="editRoute"
-        >
-          <ion-icon slot="start" :icon="pencil"></ion-icon>
-          Edit Route
-        </ion-button>
-
-        <ion-button 
-          expand="block" 
-          color="danger"
-          @click="deleteRouteConfirm"
-        >
-          <ion-icon slot="start" :icon="trash"></ion-icon>
-          Delete Route
-        </ion-button>
-      </div>
+      <ion-action-sheet trigger="open-action-sheet-detail" header="Actions" :buttons="actionSheetButtons"></ion-action-sheet>
     </ion-content>
   </ion-page>
 </template>
@@ -112,7 +99,7 @@ import {
   toastController,
   alertController
 } from '@ionic/vue';
-import { play, pencil, trash } from 'ionicons/icons';
+import { play, pencil, trash, settingsSharp, shareSocial } from 'ionicons/icons';
 import { useRoute, useRouter } from 'vue-router';
 import { RouteStore } from '@/stores/RouteStore';
 import { computed, onMounted, ref } from 'vue';
@@ -131,7 +118,7 @@ const navigationModes = [
   { label: '🥾 Hiking', value: 'foot-hiking' }
 ];
 
-const selectedNavigationMode = ref('cycling-regular');
+const selectedNavigationMode = ref('foot-walking');
 
 onMounted(async () => {
   await routeStore.initStorage();
@@ -216,6 +203,23 @@ const deleteRoute = async () => {
     await toast.present();
   }
 };
+
+const actionSheetButtons = [
+  {
+    text: 'Add Route',
+    icon: pencil,
+    handler: editRoute
+  },
+  {
+    text: 'Delete',
+    icon: trash,
+    handler: deleteRoute
+  },
+  {
+    text: "Export",
+    icon: shareSocial,
+  }
+];
 </script>
 
 <style scoped>
@@ -232,5 +236,15 @@ ion-select {
   flex-direction: column;
   gap: 10px;
   padding: 0 16px 20px 16px;
+}
+
+.points-card-content {
+  padding: 0;
+}
+
+.scrollable-list {
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 16px;
 }
 </style>
