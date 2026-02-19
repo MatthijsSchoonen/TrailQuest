@@ -97,7 +97,8 @@ import {
   IonSelect,
   IonSelectOption,
   toastController,
-  alertController
+  alertController,
+  IonActionSheet,
 } from '@ionic/vue';
 import { play, pencil, trash, settingsSharp, shareSocial } from 'ionicons/icons';
 import { useRoute, useRouter } from 'vue-router';
@@ -136,8 +137,13 @@ const startRoute = async () => {
     return;
   }
 
-  // Set active route in store
-  routeStore.setActiveRoute(route.value.id);
+  // Quit any existing active route to clear old progress
+  if (routeStore.routeProgress.activeRouteId !== null) {
+    await routeStore.quitActiveRoute();
+  }
+
+  // Set active route in store with navigation mode (this resets all progress)
+  await routeStore.setActiveRoute(route.value.id, selectedNavigationMode.value);
 
   const toast = await toastController.create({
     message: `Starting route with ${navigationModes.find(m => m.value === selectedNavigationMode.value)?.label}`,
@@ -146,11 +152,9 @@ const startRoute = async () => {
   });
   await toast.present();
 
-  // Navigate to route play/quiz page (to be created)
-  // router.push({ name: 'RoutePlay', params: { id: route.value.id } });
-  console.log('Starting route:', route.value.name, 'with mode:', selectedNavigationMode.value);
+  // Navigate to active route page
+  router.push({ name: 'ActiveRoute' });
 };
-
 const editRoute = () => {
   if (route.value) {
     router.push({ name: 'CreateRoute', params: { id: String(route.value.id) } });

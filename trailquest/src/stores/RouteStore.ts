@@ -20,7 +20,7 @@ export interface Route {
   id: number;
   name: string;
   points: RoutePoint[];
-  createdAt?: string; // Changed from Date to string
+  createdAt?: string;
   description?: string;
 }
 
@@ -28,6 +28,9 @@ interface RouteProgress {
   activeRouteId: number | null;
   currentPointIndex: number;
   answers: { [pointId: number]: string };
+  score: number;
+  completedPoints: number[];
+  navigationMode: string;
 }
 
 const storage = new Storage()
@@ -39,7 +42,10 @@ export const RouteStore = defineStore('RouteStore', {
       routeProgress: {
         activeRouteId: null,
         currentPointIndex: 0,
-        answers: {}
+        answers: {},
+        score: 0,
+        completedPoints: [],
+        navigationMode: 'foot-walking'
       } as RouteProgress
     }
   },
@@ -51,16 +57,21 @@ export const RouteStore = defineStore('RouteStore', {
       if (storedRoutes) {
         this.routes = storedRoutes
       }
+      
+      // Load active route progress if exists
+      const savedProgress = await storage.get('activeRouteProgress')
+      if (savedProgress) {
+        this.routeProgress = savedProgress
+      }
     },
 
     async addRoute(route: Omit<Route, 'id'>) {
       const newRoute: Route = {
         id: Date.now(),
         ...route,
-        createdAt: new Date().toISOString() // Store as ISO string
+        createdAt: new Date().toISOString()
       }
       this.routes.push(newRoute)
-      // Serialize before saving
       await storage.set('routes', JSON.parse(JSON.stringify(this.routes)))
       return newRoute
     },
@@ -69,7 +80,6 @@ export const RouteStore = defineStore('RouteStore', {
       const index = this.routes.findIndex(r => r.id === id)
       if (index !== -1) {
         this.routes[index] = { ...this.routes[index], ...updates }
-        // Serialize before saving
         await storage.set('routes', JSON.parse(JSON.stringify(this.routes)))
         return this.routes[index]
       }
@@ -80,7 +90,6 @@ export const RouteStore = defineStore('RouteStore', {
       const index = this.routes.findIndex(r => r.id === id)
       if (index !== -1) {
         this.routes.splice(index, 1)
-        // Serialize before saving
         await storage.set('routes', JSON.parse(JSON.stringify(this.routes)))
       }
     },
@@ -101,7 +110,6 @@ export const RouteStore = defineStore('RouteStore', {
           ...point
         }
         route.points.push(newPoint)
-        // Serialize before saving
         await storage.set('routes', JSON.parse(JSON.stringify(this.routes)))
         return newPoint
       }
@@ -114,7 +122,6 @@ export const RouteStore = defineStore('RouteStore', {
         const pointIndex = route.points.findIndex(p => p.id === pointId)
         if (pointIndex !== -1) {
           route.points[pointIndex] = { ...route.points[pointIndex], ...updates }
-          // Serialize before saving
           await storage.set('routes', JSON.parse(JSON.stringify(this.routes)))
           return route.points[pointIndex]
         }
@@ -128,29 +135,75 @@ export const RouteStore = defineStore('RouteStore', {
         const pointIndex = route.points.findIndex(p => p.id === pointId)
         if (pointIndex !== -1) {
           route.points.splice(pointIndex, 1)
-          // Serialize before saving
           await storage.set('routes', JSON.parse(JSON.stringify(this.routes)))
         }
       }
     },
 
-    setActiveRoute(routeId: number | null) {
+    async setActiveRoute(routeId: number, navigationMode: string = 'foot-walking') {
       this.routeProgress.activeRouteId = routeId
       this.routeProgress.currentPointIndex = 0
       this.routeProgress.answers = {}
+      this.routeProgress.score = 0
+      this.routeProgress.completedPoints = []
+      this.routeProgress.navigationMode = navigationMode
+      await this.saveProgress()
     },
 
     answerQuestion(pointId: number, answer: string) {
       this.routeProgress.answers[pointId] = answer
     },
 
-    moveToNextPoint() {
+    async addScore(points: number) {
+      this.routeProgress.score += points
+      await this.saveProgress()
+    },
+
+    async markPointCompleted(pointId: number) {
+      if (!this.routeProgress.completedPoints.includes(pointId)) {
+        this.routeProgress.completedPoints.push(pointId)
+      }
+      await this.saveProgress()
+    },
+
+    async moveToNextPoint() {
       if (this.routeProgress.activeRouteId) {
         const route = this.getRouteById(this.routeProgress.activeRouteId)
         if (route && this.routeProgress.currentPointIndex < route.points.length - 1) {
           this.routeProgress.currentPointIndex++
+          await this.saveProgress()
         }
       }
+    },
+
+    async quitActiveRoute() {
+      this.routeProgress.activeRouteId = null
+      this.routeProgress.currentPointIndex = 0
+      this.routeProgress.answers = {}
+      this.routeProgress.score = 0
+      this.routeProgress.completedPoints = []
+      this.routeProgress.navigationMode = 'foot-walking'
+      await storage.remove('activeRouteProgress')
+    },
+
+    async saveProgress() {
+      if (this.routeProgress.activeRouteId !== null) {
+        await storage.set('activeRouteProgress', JSON.parse(JSON.stringify(this.routeProgress)))
+      }
+    },
+
+    getCurrentPoint(): RoutePoint | undefined {
+      if (this.routeProgress.activeRouteId) {
+        const route = this.getRouteById(this.routeProgress.activeRouteId)
+        if (route) {
+          return route.points[this.routeProgress.currentPointIndex]
+        }
+      }
+      return undefined
+    },
+
+    getRouteProgress() {
+      return this.routeProgress
     }
   }
 })

@@ -44,6 +44,7 @@ import {
   bookmarkSharp,
   compass,
   home,
+  map,
 } from 'ionicons/icons';
 
 const selectedIndex = ref(0);
@@ -65,6 +66,12 @@ const appPages = [
     url: '/routes',
     iosIcon: bookmarkOutline,
     mdIcon: bookmarkSharp,
+  },
+  {
+     title: 'ActiveRoute',
+    url: '/ActiveRoute',
+    iosIcon: map,
+    mdIcon: map,
   },
 ];
 

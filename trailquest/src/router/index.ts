@@ -33,6 +33,11 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import ('../views/RouteDetail.vue')
   },
   {
+    path: '/ActiveRoute',
+    name: 'ActiveRoute',
+    component: () => import ('../views/ActiveRoute.vue')
+  },
+  {
     path: '/:pathMatch(.*)*',
     redirect: '/home' // Catch all route - redirects to home
   }

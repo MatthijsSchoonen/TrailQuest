@@ -69,7 +69,8 @@ import {
   IonItemSliding,
   IonItemOptions,
   IonItemOption,
-  alertController
+  alertController,
+  IonActionSheet,
 } from '@ionic/vue';
 import { add, chevronForward, pencil, trash, mapOutline, enter } from 'ionicons/icons';
 import { RouteStore } from '@/stores/RouteStore';
